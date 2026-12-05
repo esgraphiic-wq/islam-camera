@@ -87,6 +87,9 @@ async function tget(id){ try{ const c=await caches.open('cat-thumbs'); const r=a
 async function tput(id,b){ try{ const c=await caches.open('cat-thumbs'); await c.put('./_t/'+id,new Response(b)); }catch(e){} }
 
 let CATS=[], cat='الكل', who='', q='';
+const ORDER=['مذكرات وكتب','روشتات وأختام وكروت','نتايج وتقويم','أجندات ونوت بوك','بنرات ويفط','خشب وليزر','استيكرات','توزيعات وأكياس','كؤوس ودروع وميداليات','بادجات','شهادات','هدايا ومجات','منيوهات ومطاعم','شغل الشركات'];
+const rank=n=>{ const i=ORDER.indexOf(n); return i<0?99:i; };
+const sortCats=c=>c.slice().sort((a,b)=>rank(a.name)-rank(b.name));
 const hash=new URLSearchParams(location.hash.slice(1));
 if(hash.get('c')) cat=hash.get('c');
 
@@ -171,8 +174,8 @@ document.addEventListener('keydown',e=>{ if(!$('v').classList.contains('on')) re
 $('q').oninput=e=>{ q=e.target.value; draw(); };
 
 (async()=>{
-  const c=ls('pubcat'); if(c&&c.cats){ CATS=c.cats; draw(); }
-  try{ const {cats}=await api({op:'pub'}); CATS=cats; ls('pubcat',{t:Date.now(),cats}); draw(); }
+  const c=ls('pubcat'); if(c&&c.cats){ CATS=sortCats(c.cats); draw(); }
+  try{ const {cats}=await api({op:'pub'}); CATS=sortCats(cats); ls('pubcat',{t:Date.now(),cats}); draw(); }
   catch(e){ if(!CATS.length) $('list').innerHTML='<div class="empty">الكتالوج مش فاتح دلوقتي.<br>كلّمنا على الواتساب وهنبعتلك الشغل.</div>'; }
   const want1=hash.get('i'); if(want1){ const l=flat(); const n=l.findIndex(i=>i.id===want1); if(n>=0) openV(l,n); }
 })();
