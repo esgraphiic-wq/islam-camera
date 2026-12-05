@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#002157">
 <title>كتالوج إسلام جرافيك - طباعة ودعاية وهدايا</title>
-<meta name="description" content="شوف شغلنا واطلب زيه على الواتساب: مذكرات، روشتات، أختام، كروت، دروع، بادجات، مجات وهدايا مطبوعة.">
+<meta name="description" content="نماذج من شغلنا: مذكرات، روشتات، أختام، كروت، يفط وبنرات، خشب وليزر، استيكرات، توزيعات وأكياس، دروع وهدايا مطبوعة. اطلب على الواتساب.">
 <meta property="og:title" content="كتالوج إسلام جرافيك">
-<meta property="og:description" content="شوف الشغل واطلب زيه على الواتساب 01032224478">
+<meta property="og:description" content="نماذج من شغلنا. اطلب زيها على الواتساب 01032224478">
 <meta property="og:image" content="https://esgraphiic-wq.github.io/islam-camera/icon-512.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../logo.png">
@@ -35,7 +35,7 @@
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
   .card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-  .ph{aspect-ratio:1;background:#e7ecf4;border:0;padding:0;display:block;width:100%;cursor:pointer}
+  .ph{aspect-ratio:4/5;background:#e7ecf4;border:0;padding:0;display:block;width:100%;cursor:pointer}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
   .tx{padding:10px 10px 4px;flex:1}
   .tx b{display:block;font-size:14.5px;line-height:1.35}
@@ -59,14 +59,14 @@
 </head>
 <body>
 <header><div class="in">
-  <div class="brand"><img src="../logo.png" alt="إسلام جرافيك"><div><h1>إسلام جرافيك</h1><p>طباعة ودعاية وهدايا · المنصورة</p></div></div>
+  <div class="brand"><img src="../logo.png" alt="إسلام جرافيك"><div><h1>إسلام جرافيك</h1><p>طباعة ودعاية وهدايا · المنصورة</p><p style="margin-top:6px;color:#e6c56a">نماذج من شغلنا، وأي تصميم بنعمله باسمك ولوجوك</p></div></div>
 </div></header>
 <main><div class="in">
   <input type="search" id="q" placeholder="دوّر على منتج: مذكرة، ختم، درع..." autocomplete="off">
   <div id="whobox" style="display:none"><div class="lbl">الشغل ده لمين؟</div><div class="chips" id="who"></div></div>
   <div class="lbl">الأقسام</div><div class="chips" id="cats"></div>
   <div id="list"><div class="empty">بيحمّل الكتالوج...</div></div>
-  <footer>اللي عاجبك دوس عليه «عاوز زي ده» وهنرد عليك على الواتساب.<br>إسلام جرافيك للدعاية والإعلان · 01032224478</footer>
+  <footer>الصور نماذج توضيحية للشكل والخامة. اللي عاجبك دوس عليه «عاوز زي ده» وهنرد عليك على الواتساب.<br>إسلام جرافيك للدعاية والإعلان · 01032224478</footer>
 </div></main>
 <a class="wa fab" id="fab" href="https://wa.me/201032224478" target="_blank" rel="noopener">💬 كلّمنا على الواتساب</a>
 
@@ -129,7 +129,7 @@ function draw(){
   if(!list.length){ box.innerHTML='<div class="empty">مفيش حاجة بالاسم ده.<br>جرّب كلمة تانية أو كلّمنا على الواتساب.</div>'; return; }
   const groups={}; list.forEach(i=>(groups[i.cat]=groups[i.cat]||[]).push(i));
   Object.entries(groups).forEach(([name,items])=>{
-    const h=document.createElement('h2'); h.textContent=name; const sm=document.createElement('small'); sm.textContent=items.length+' شغل'; h.appendChild(sm); box.appendChild(h);
+    const h=document.createElement('h2'); h.textContent=name; const sm=document.createElement('small'); sm.textContent=items.length+' نموذج'; h.appendChild(sm); box.appendChild(h);
     const g=document.createElement('div'); g.className='grid'; box.appendChild(g);
     items.forEach(i=>{
       const c=document.createElement('div'); c.className='card';
