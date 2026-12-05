@@ -312,6 +312,15 @@ function lead_(id) {
   return { ok: true };
 }
 
+// امسح ضغطات منتج معيّن من الإحصائيات (للتجارب أو لو منتج اتشال)
+function unlead_(id) {
+  withStats_(function (s) {
+    Object.keys(s.months).forEach(function (ym) { delete s.months[ym][id]; });
+    s.recent = s.recent.filter(function (r) { return r.id !== id; });
+  });
+  return { ok: true };
+}
+
 function doPost(e) {
   let out;
   try {
@@ -324,7 +333,7 @@ function doPost(e) {
     else {
       if (!APP_KEY || d.k !== APP_KEY) throw new Error('unauthorized');
       if (d.op === 'start') out = { url: startUpload(d.name, d.mime, d.size, d.dest, d.cat, d.meta) };
-      else if (d.op === 'chunk') out = sendChunk(d.url, d.b64, d.start, d.total);
+      else if (d.op === 'chunk') { out = sendChunk(d.url, d.b64, d.start, d.total); if (out.done && d.dest === 'catalog') touch_(); }
       else if (d.op === 'status') out = uploadStatus(d.url, d.total);
       else if (d.op === 'list') out = { items: listRecent_(d.dest, Math.min(d.limit || 30, 60)) };
       else if (d.op === 'catalog') out = { cats: listCatalog_() };
@@ -333,6 +342,7 @@ function doPost(e) {
       else if (d.op === 'meta') out = setMeta_(d.id, d.meta);
       else if (d.op === 'rmcat') out = rmCatalog_(d.id);
       else if (d.op === 'stats') out = { stats: readStats_(statsFile_()) };
+      else if (d.op === 'unlead') out = unlead_(String(d.id || ''));
       else if (d.op === 'ping') out = { ok: true, v: 2 };
       else throw new Error('bad op');
     }
