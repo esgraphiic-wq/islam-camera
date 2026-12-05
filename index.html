@@ -23,6 +23,23 @@
   .chip{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:999px;padding:9px 14px;font-size:15px;white-space:nowrap}
   .chip.on{background:var(--acc);border-color:var(--acc);color:var(--deep);font-weight:700}
   input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:16px}
+  #rec{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column}#rec.on{display:flex}
+  #rwrap{position:relative;flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  #rv{width:100%;height:100%;object-fit:cover}
+  #rguide{position:absolute;inset:0;pointer-events:none}
+  #rguide .z{position:absolute;left:0;right:0;background:rgba(0,0,0,.28);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  #rguide .z.t{top:0;height:16%;align-items:flex-end;padding-bottom:6px}#rguide .z.b{bottom:0;height:22%}
+  #rguide .box{position:absolute;left:12%;right:12%;top:24%;bottom:30%;border:2px dashed rgba(255,255,255,.85);border-radius:18px;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-size:13px;padding-bottom:8px;text-shadow:0 1px 3px #000}
+  #rguide .l{position:absolute;background:rgba(255,255,255,.25)}#rguide .l.v{top:16%;bottom:22%;width:1px}#rguide .l.h{left:0;right:0;height:1px}
+  #rtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;z-index:2}
+  #rtop button{background:rgba(0,0,0,.45);border:0;color:#fff;font-size:22px;width:42px;height:42px;border-radius:50%}
+  #rtime{background:rgba(0,0,0,.55);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}#rtime.on{background:#d92c2c}
+  #rinfo{position:absolute;top:calc(62px + env(safe-area-inset-top));left:14px;right:14px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;z-index:2}
+  #rbar{display:flex;align-items:center;justify-content:center;gap:26px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));background:#000}
+  #rbtn{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#d92c2c;padding:0}#rbtn.on{border-radius:22px;width:60px;height:60px;margin:7px}
+  #rq{color:#bbb;font-size:12px;min-width:70px;text-align:center}
+  .shot{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;color:#fff;width:100%;text-align:right;font:inherit}
+  .shot b{display:block;font-size:15px}.shot span{font-size:12.5px;color:#b9cdea}.shot i{font-style:normal;font-size:22px}.shot.done{opacity:.5}.shot em{margin-right:auto;font-style:normal;font-size:12px;background:#fff;color:var(--deep);border-radius:999px;padding:3px 10px;white-space:nowrap}
   .big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:116px;border-radius:20px;font-size:18px;font-weight:700;border:0;color:var(--deep);background:#fff}
   .btn .ic{font-size:34px}
@@ -111,19 +128,22 @@
 
   <!-- تصوير -->
   <section class="page on" id="p-shoot">
+    <div id="shotsbox" style="display:none"><div class="lbl">مطلوب تصويره (لو قدرت)</div><div id="shots"></div></div>
     <div class="lbl">المنتج</div>
     <div class="chips" id="chips"></div>
     <div class="lbl">ملاحظة (اختياري)</div>
     <input type="text" id="note" placeholder="مثلاً: مذكرة عربي، تصوير مكنة">
     <div class="big">
       <label class="btn"><span class="ic">📷</span>صورة<input type="file" accept="image/*" capture="environment" id="ph"></label>
-      <label class="btn v"><span class="ic">🎥</span>فيديو<input type="file" accept="video/*" capture="environment" id="vd"></label>
+      <button class="btn v" id="recopen" type="button"><span class="ic">🎥</span>فيديو HD</button>
       <label class="btn wide">🖼️ ارفع من الاستوديو (أكتر من ملف)<input type="file" accept="image/*,video/*" multiple id="gl"></label>
+      <label class="btn wide" style="height:44px;font-size:13px;color:#b9cdea">كاميرا الموبايل العادية (لو فيديو HD ما اشتغلش)<input type="file" accept="video/*" capture="environment" id="vd"></label>
     </div>
     <details>
       <summary>نصايح سريعة للتصوير</summary>
       <ul>
-        <li>امسك الموبايل طولي، والمنتج في النص.</li>
+        <li>امسك الموبايل طولي، والمنتج جوه المربع المنقّط.</li>
+        <li>سيب الشريط اللي فوق واللي تحت فاضيين، ده مكان الهوك والكلام.</li>
         <li>خلفية سادة (ورقة بيضا أو قماشة)، ونضّف المنتج من البصمات.</li>
         <li>إضاءة من الشباك أو لمبة بيضا من الجنب، ومن غير فلاش.</li>
         <li>صورة من قدام، وواحدة بزاوية، وواحدة قريبة للتفاصيل.</li>
@@ -190,12 +210,16 @@
   <div id="fl"></div>
   <div id="ebar"><label><input type="checkbox" id="eorig" checked>ارفع الأصلي كمان</label><button id="eok">✓ ارفع</button></div>
 </div>
+<div id="rec"><div id="rwrap"><video id="rv" autoplay muted playsinline></video>
+  <div id="rguide"><div class="z t">مكان الهوك</div><div class="z b">مكان الكلام ورقم الواتساب</div><div class="l v" style="left:33.3%"></div><div class="l v" style="left:66.6%"></div><div class="l h" style="top:50%"></div><div class="box">المنتج هنا</div></div>
+  <div id="rtop"><button id="rclose" type="button" aria-label="قفل">✕</button><div id="rtime">0:00</div><button id="rflip" type="button" aria-label="اقلب الكاميرا">⟲</button></div><div id="rinfo"></div></div>
+  <div id="rbar"><div id="rq"></div><button id="rbtn" type="button" aria-label="سجّل"></button><div id="rq2" style="color:#bbb;font-size:12px;min-width:70px;text-align:center"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbx_aYiuE5gRihMnBz0t1jQZWeufsXQ8E7MVAqQdS-6SUidRFmkqumhF0G327aygeB20/exec';
 const CHUNK = 4 * 1024 * 1024; // مضاعف 256KB
-const PRODUCTS = ['مذكرات','دروع','كؤوس','ميداليات','بادجات','شهادات','أجندات','نوت بوك','مجات','هدايا','لافتات','تصوير المكن','من عميل','أخرى'];
+const PRODUCTS = ['مذكرات','روشتات','أختام','كروت','نتايج وتقويم','أجندات','نوت بوك','دروع','كؤوس','ميداليات','بادجات','شهادات','مجات','هدايا','لافتات','تصوير المكن','من عميل','أخرى'];
 const DTYPES = ['لوجو','غلاف مذكرة','شهادة','بادج','درع','مج','نوت بوك','كارت','بوستر','أخرى'];
 const CATS = ['كؤوس ودروع وميداليات','مذكرات وكتب','بادجات','أجندات ونوت بوك','شهادات','هدايا ومجات','لافتات','شغل الشركات'];
 
@@ -221,7 +245,8 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 });
 
 function chipset(el,list,onchange){ let val=''; list.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p;
-  b.onclick=()=>{val=val===p?'':p;[...el.children].forEach(c=>c.classList.toggle('on',c.textContent===val)); onchange&&onchange(val);};el.appendChild(b);}); return ()=>val; }
+  b.onclick=()=>{val=val===p?'':p;[...el.children].forEach(c=>c.classList.toggle('on',c.textContent===val)); onchange&&onchange(val);};el.appendChild(b);});
+  const get=()=>val; get.set=v=>{val=list.includes(v)?v:'';[...el.children].forEach(c=>c.classList.toggle('on',c.textContent===val));}; return get; }
 const product = chipset(document.getElementById('chips'),PRODUCTS);
 const dtype = chipset(document.getElementById('dchips'),DTYPES);
 
@@ -482,6 +507,51 @@ document.getElementById('vcat').onclick=()=>{const p=document.getElementById('ca
   document.getElementById('shareMsg').textContent='وصلك '+files.length+' ملف. يتحطوا فين؟';
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ box.style.display='none'; add(files,b.dataset.d,'من واتساب',''); });
 })();
+
+// ===== تسجيل فيديو HD طولي بإطار إرشادي =====
+// كاميرا النظام من جوه المتصفح بتسجّل 480p. هنا بنسجّل 1080×1920 ببت ريت عالي.
+const REC={stream:null,mr:null,chunks:[],t0:0,tick:null,facing:'environment',max:20,shot:null};
+const $r=id=>document.getElementById(id);
+function recMime(){const c=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return c.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||''}
+async function recStart(){
+  if(REC.stream) REC.stream.getTracks().forEach(t=>t.stop());
+  REC.stream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:REC.facing},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
+  $r('rv').srcObject=REC.stream; const st=REC.stream.getVideoTracks()[0].getSettings();
+  const w=Math.min(st.width||0,st.height||0),h=Math.max(st.width||0,st.height||0); $r('rq').textContent=w?w+'×'+h:''; $r('rq2').textContent='لحد '+REC.max+' ث';
+}
+async function recOpen(shot){
+  if(!navigator.mediaDevices||!window.MediaRecorder||!recMime()){ toast('الموبايل ده مش بيدعم فيديو HD من التطبيق. استخدم كاميرا الموبايل العادية'); return; }
+  REC.shot=shot||null; REC.max=shot&&shot.secs?Math.max(5,shot.secs+4):20;
+  $r('rinfo').textContent=shot?shot.what+' · '+(shot.how||''):'امسك الموبايل طولي';
+  try{ await recStart(); $r('rec').classList.add('on'); $r('rtime').textContent='0:00'; }
+  catch(e){ toast('مقدرتش أفتح الكاميرا. وافق على الإذن أو استخدم كاميرا الموبايل العادية'); }
+}
+function recClose(){ if(REC.mr&&REC.mr.state!=='inactive'){REC.cancel=true;REC.mr.stop();} if(REC.stream)REC.stream.getTracks().forEach(t=>t.stop()); REC.stream=null; clearInterval(REC.tick); $r('rec').classList.remove('on'); $r('rbtn').classList.remove('on'); $r('rtime').classList.remove('on'); }
+function recToggle(){
+  if(REC.mr&&REC.mr.state==='recording'){ REC.mr.stop(); return; }
+  const mime=recMime(); REC.chunks=[]; REC.cancel=false;
+  REC.mr=new MediaRecorder(REC.stream,{mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:128000});
+  REC.mr.ondataavailable=e=>{ if(e.data&&e.data.size) REC.chunks.push(e.data); };
+  REC.mr.onstop=()=>{ clearInterval(REC.tick); $r('rbtn').classList.remove('on'); $r('rtime').classList.remove('on');
+    if(REC.cancel||!REC.chunks.length) return;
+    const type=mime.split(';')[0], f=new File([new Blob(REC.chunks,{type})],'rec.'+(type.includes('mp4')?'mp4':'webm'),{type});
+    const sh=REC.shot, note=[sh?'طلب-'+sh.id:'',document.getElementById('note').value].filter(Boolean).join(' ');
+    add([f],'raw',product()||(sh&&sh.product)||'',note); if(sh) shotDone(sh.id); recClose(); toast('اتسجّل وبيترفع'); };
+  REC.mr.start(1000); REC.t0=Date.now(); $r('rbtn').classList.add('on'); $r('rtime').classList.add('on');
+  REC.tick=setInterval(()=>{ const s=Math.floor((Date.now()-REC.t0)/1000); $r('rtime').textContent='0:'+pad(s); if(s>=REC.max&&REC.mr.state==='recording') REC.mr.stop(); },250);
+}
+$r('recopen').onclick=()=>recOpen(null); $r('rclose').onclick=recClose; $r('rbtn').onclick=recToggle;
+$r('rflip').onclick=async()=>{ if(REC.mr&&REC.mr.state==='recording') return; REC.facing=REC.facing==='environment'?'user':'environment'; try{await recStart()}catch(e){} };
+
+// ===== مطلوب تصويره: بييجي من خطة المحتوى في داشبورد السوشيال =====
+let SHOTS=[]; function doneSet(){ try{return JSON.parse(store('shotsDone')||'[]')}catch(e){return []} }
+function shotDone(id){ const d=doneSet(); if(!d.includes(id)){d.push(id);store('shotsDone',JSON.stringify(d));} drawShots(); }
+function drawShots(){ const d=doneSet(), box=$r('shotsbox'), el=$r('shots'); if(!SHOTS.length){box.style.display='none';return} box.style.display='block'; el.innerHTML='';
+  SHOTS.forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.className='shot'+(d.includes(s.id)?' done':'');
+    b.innerHTML='<i>'+(d.includes(s.id)?'✅':'🎬')+'</i><div><b></b><span></span></div><em></em>'; b.querySelector('b').textContent=s.what; b.querySelector('span').textContent=s.how||''; b.querySelector('em').textContent=(s.secs||6)+' ث';
+    b.onclick=()=>{ product.set(s.product||''); recOpen(s); }; el.appendChild(b); }); }
+(async()=>{ const c=await cget('shots'); if(c){SHOTS=c;drawShots();}
+  try{ const r=await fetch('../islam-social/data.json?t='+Date.now(),{cache:'no-store'}); const j=await r.json(); SHOTS=Array.isArray(j.shots)?j.shots:[]; cput('shots',SHOTS); drawShots(); }catch(e){} })();
 </script>
 </body>
 </html>
