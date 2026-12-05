@@ -34,7 +34,7 @@
   #rtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;z-index:2}
   #rtop button{background:rgba(0,0,0,.45);border:0;color:#fff;font-size:22px;width:42px;height:42px;border-radius:50%}
   #rtime{background:rgba(0,0,0,.55);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}#rtime.on{background:#d92c2c}
-  #rinfo{position:absolute;top:calc(62px + env(safe-area-inset-top));left:14px;right:14px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;z-index:2}
+  #rinfo{white-space:pre-line;position:absolute;top:calc(62px + env(safe-area-inset-top));left:14px;right:14px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;z-index:2}
   #rbar{display:flex;align-items:center;justify-content:center;gap:26px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));background:#000}
   #rbtn{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#d92c2c;padding:0}#rbtn.on{border-radius:22px;width:60px;height:60px;margin:7px}
   #rq{color:#bbb;font-size:12px;min-width:70px;text-align:center}
@@ -108,7 +108,62 @@
   #ebar{display:flex;gap:10px;align-items:center;padding:8px 14px calc(14px + env(safe-area-inset-bottom))}
   #ebar label{color:#bbb;font-size:12px;display:flex;align-items:center;gap:6px;flex:0 0 auto}
   #eok{flex:1;padding:15px;border-radius:14px;border:0;background:var(--ok);color:#fff;font-size:17px;font-weight:700}
-  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:var(--deep);padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;display:none}
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:var(--deep);padding:10px 16px;border-radius:12px;font-weight:700;z-index:90;display:none;max-width:88vw;text-align:center}
+  /* الكاميرا: صورة وفيديو وقبل وبعد */
+  #rguide.photo .z,#rguide.photo .l,#rguide.photo .box{display:none}
+  #rcrop{display:none;position:absolute;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 2000px rgba(0,0,0,.45);color:#fff;font-size:12px;align-items:flex-end;justify-content:center;padding-bottom:6px;text-shadow:0 1px 3px #000}
+  #rguide.photo #rcrop{display:flex}
+  #rghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;pointer-events:none;display:none}
+  #rmodes{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2;flex-wrap:wrap;padding:0 10px}
+  #rmodes button{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px}
+  #rmodes button.on{background:#fff;color:#000;font-weight:700}
+  #rbtn.photo{background:#fff}
+  #rask{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;padding:24px;text-align:center}
+  #rask button{width:100%;max-width:300px;padding:15px;border-radius:14px;border:0;font-size:16px;font-weight:700}
+  .flag button{font-size:13.5px;padding:9px 6px}
+  .bacard{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-top:8px;width:100%;color:#fff;text-align:right;font:inherit}
+  .bacard img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+  .bacard b{display:block;font-size:14.5px}.bacard span{font-size:12.5px;color:#b9cdea}
+  .bacard em{margin-right:auto;font-style:normal;font-size:12px;background:var(--acc);color:var(--deep);border-radius:999px;padding:4px 10px;white-space:nowrap;font-weight:700}
+  .bacard .x{background:none;border:0;color:#9fb6d9;font-size:18px;padding:4px 6px}
+  /* الكتالوج */
+  .linkbox{background:#123a7a;border-radius:16px;padding:12px 14px;margin-top:12px}
+  .linkbox b{font-size:15px}.linkbox p{margin:4px 0 0;font-size:12.5px;color:#c5d5ee;line-height:1.6}
+  .linkbox .seg{margin-top:10px}.linkbox .seg button{font-size:14px;padding:11px 4px}
+  .cell .pub{position:absolute;top:5px;right:5px;font-size:12px;background:rgba(0,0,0,.6);border-radius:8px;padding:2px 5px}
+  .cell .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:11px;padding:14px 5px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 0}
+  .sec .day{margin:0}.sec span{display:flex;gap:6px}
+  .leadbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13.5px;line-height:1.7;display:none}
+  #vcap{color:#fff;padding:0 14px 6px;font-size:13.5px;line-height:1.6;display:none}
+  #vcap b{font-size:15.5px}
+  #vbar{flex-wrap:wrap}
+  #vbar button{min-width:28%}
+  #vbar .dark{background:#222;color:#fff}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none;align-items:flex-end}
+  .sheet.on{display:flex}
+  .sheet>div{background:var(--navy);width:100%;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+  .sheet h3{margin:0 0 4px;font-size:17px}
+  .pubrow{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;font-size:14px;line-height:1.6}
+  .pubrow input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:0 0 auto}
+  .go{width:100%;margin-top:14px;padding:15px;border-radius:14px;border:0;background:var(--ok);color:#fff;font-size:17px;font-weight:700}
+  #red{position:fixed;inset:0;background:#000;z-index:45;display:none;flex-direction:column}#red.on{display:flex}
+  #redtop{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 8px;color:#ddd;font-size:13.5px;gap:10px}
+  #redtop button{background:none;border:0;color:#fff;font-size:26px}
+  #redcv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #redcanvas{max-width:100%;max-height:100%;touch-action:none}
+  #redbar{display:flex;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+  #redbar button{flex:1;padding:15px;border-radius:14px;border:0;font-size:16px;font-weight:700}
+  #show{position:fixed;inset:0;background:#000;z-index:70;display:none;flex-direction:column;color:#fff}#show.on{display:flex}
+  #shtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+  #shtop img{width:34px;height:34px;border-radius:9px}#shtop b{font-size:15px}
+  #shx{margin-right:auto;background:rgba(255,255,255,.12);border:0;color:#aaa;font-size:11px;border-radius:999px;padding:7px 12px}
+  #shcats{padding:0 12px 6px}
+  #shimg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;position:relative}
+  #shimg img{max-width:100%;max-height:100%;object-fit:contain}
+  #shimg .nv{position:absolute;top:0;bottom:0;width:22%;background:none;border:0;color:rgba(255,255,255,.55);font-size:34px}
+  #shcap{padding:10px 16px calc(16px + env(safe-area-inset-bottom));text-align:center;min-height:74px}
+  #shcap b{font-size:19px;display:block}#shcap span{font-size:14.5px;color:#cfd9ea;display:block;margin-top:4px}#shcap i{font-style:normal;color:#e6c56a;font-weight:700}
 </style>
 </head>
 <body>
@@ -133,16 +188,28 @@
     <div class="chips" id="chips"></div>
     <div class="lbl">ملاحظة (اختياري)</div>
     <input type="text" id="note" placeholder="مثلاً: مذكرة عربي، تصوير مكنة">
+    <div class="lbl">الصورة دي فيها إيه؟ (اختياري)</div>
+    <div class="seg flag" id="flag" style="margin-top:0">
+      <button type="button" data-f="بيانات-عميل">🔒 فيها اسم أو رقم عميل</button>
+      <button type="button" data-f="ينفع-نشر">✅ تنفع تتنشر زي ما هي</button>
+    </div>
     <div class="big">
-      <label class="btn"><span class="ic">📷</span>صورة<input type="file" accept="image/*" capture="environment" id="ph"></label>
+      <button class="btn" id="photoopen" type="button"><span class="ic">📷</span>صورة HD</button>
       <button class="btn v" id="recopen" type="button"><span class="ic">🎥</span>فيديو HD</button>
+      <button class="btn wide" id="baopen" type="button">↔️ قبل وبعد (لقطتين بنفس الزاوية)</button>
       <label class="btn wide">🖼️ ارفع من الاستوديو (أكتر من ملف)<input type="file" accept="image/*,video/*" multiple id="gl"></label>
-      <label class="btn wide" style="height:44px;font-size:13px;color:#b9cdea">كاميرا الموبايل العادية (لو فيديو HD ما اشتغلش)<input type="file" accept="video/*" capture="environment" id="vd"></label>
+    </div>
+    <div id="babox" style="display:none"><div class="lbl">مستني لقطة «بعد»</div><div id="balist"></div></div>
+    <div class="seg" style="margin-top:10px">
+      <label class="small" style="flex:1;text-align:center;color:#b9cdea">كاميرا الموبايل: صورة<input type="file" accept="image/*" capture="environment" id="ph"></label>
+      <label class="small" style="flex:1;text-align:center;color:#b9cdea">كاميرا الموبايل: فيديو<input type="file" accept="video/*" capture="environment" id="vd"></label>
     </div>
     <details>
       <summary>نصايح سريعة للتصوير</summary>
       <ul>
         <li>امسك الموبايل طولي، والمنتج جوه المربع المنقّط.</li>
+        <li>«قبل وبعد»: صوّر الحاجة سادة، وبعد الطباعة افتح نفس اللقطة وطابق عليها الصورة الشفافة.</li>
+        <li>لو النت قطع، سيب التطبيق: الملف محفوظ وهيترفع لوحده أول ما النت يرجع.</li>
         <li>سيب الشريط اللي فوق واللي تحت فاضيين، ده مكان الهوك والكلام.</li>
         <li>خلفية سادة (ورقة بيضا أو قماشة)، ونضّف المنتج من البصمات.</li>
         <li>إضاءة من الشباك أو لمبة بيضا من الجنب، ومن غير فلاش.</li>
@@ -177,7 +244,16 @@
 
   <!-- الكتالوج -->
   <section class="page" id="p-catalog">
-    <div class="chips scroll" id="ccats"></div>
+    <div class="linkbox">
+      <b>🔗 رابط الكتالوج للعميل</b>
+      <p>بيظهر فيه الصور اللي معلّم عليها 🌐 بس. ابعته على الواتساب أو حطه في بايو إنستجرام.</p>
+      <div class="seg"><button type="button" id="clshare">📤 ابعته</button><button type="button" id="clcopy">📋 انسخه</button><button type="button" id="clopen">👁️ افتحه</button></div>
+    </div>
+    <div class="leadbox" id="cleads"></div>
+    <button class="go" id="cshow" type="button" style="background:#fff;color:var(--deep);margin-top:12px">▶️ اعرض على العميل (شاشة كاملة)</button>
+    <input type="text" id="cq" placeholder="دوّر في الكتالوج" style="margin-top:12px">
+    <div class="chips scroll" id="cwho" style="margin-top:10px"></div>
+    <div class="chips scroll" id="ccats" style="margin-top:8px"></div>
     <div class="row"><span class="stamp" id="cstamp"></span>
       <span style="display:flex;gap:6px"><button class="small" id="coffline">⬇️ حمّله للاستخدام من غير نت</button><button class="small" id="crefresh">↻</button></span></div>
     <div id="catalog"></div>
@@ -196,12 +272,38 @@
 <div id="viewer">
   <div id="vtop"><button id="vclose">✕</button><span id="vname"></span><span id="vcount"></span></div>
   <div id="vimg"></div>
-  <div id="catpick"><div style="color:#ccc;font-size:13px">يتحط في أنهي قسم في الكتالوج؟</div><div class="chips" id="vcats"></div></div>
+  <div id="vcap"></div>
+  <div id="catpick"><div style="color:#ccc;font-size:13px">يتحط في أنهي قسم في الكتالوج؟ (بتدخل مخفية عن رابط العميل لحد ما تعلّم عليها 🌐)</div><div class="chips" id="vcats"></div></div>
   <div id="vbar">
     <button id="vshare">📤 ابعت للعميل</button>
     <button id="vcat">📒 للكتالوج</button>
     <button id="vopen">▶️ افتح</button>
+    <button id="vmeta" class="dark">✏️ البيانات والعرض</button>
+    <button id="vred" class="dark">🙈 غطّي بيانات</button>
+    <button id="vrm" class="dark">🗑️ شيل</button>
   </div>
+</div>
+<div class="sheet" id="msheet"><div>
+  <h3>بيانات المنتج</h3>
+  <div class="lbl">الاسم</div><input type="text" id="mt" maxlength="80" placeholder="مثلاً: مذكرة مراجعة متجلدة">
+  <div class="lbl">المقاسات</div><input type="text" id="ms" maxlength="80" placeholder="مثلاً: A4 و A5">
+  <div class="lbl">أقل كمية</div><input type="text" id="mm" maxlength="40" placeholder="مثلاً: 50 نسخة">
+  <div class="lbl">السعر يبدأ من (اختياري)</div><input type="text" id="mp" maxlength="40" placeholder="مثلاً: 25 جنيه">
+  <div class="lbl">الشغل ده لمين؟</div><div class="chips" id="mwho"></div>
+  <label class="pubrow"><input type="checkbox" id="mpub"><span><b>🌐 تنفع للعرض في رابط العميل</b><br>أي حد معاه الرابط هيشوفها. علّم عليها بس لو مفيهاش اسم أو رقم أو لوجو عميل.</span></label>
+  <button class="go" id="msave" type="button">✓ احفظ</button>
+  <button class="go" id="mcancel" type="button" style="background:var(--card);margin-top:8px">إلغاء</button>
+</div></div>
+<div id="red">
+  <div id="redtop"><button id="redx" type="button">✕</button><span>اسحب بصباعك على الاسم أو الرقم علشان يتغطّى</span><span></span></div>
+  <div id="redcv"><canvas id="redcanvas"></canvas></div>
+  <div id="redbar"><button id="redundo" type="button" style="background:#222;color:#fff;flex:0 0 34%">↩︎ تراجع</button><button id="redok" type="button" style="background:var(--ok);color:#fff">✓ احفظ النسخة المغطّاة</button></div>
+</div>
+<div id="show">
+  <div id="shtop"><img src="logo.png" alt=""><b>إسلام جرافيك</b><button id="shx" type="button">دوس مطوّل للخروج</button></div>
+  <div class="chips scroll" id="shcats"></div>
+  <div id="shimg"></div>
+  <div id="shcap"></div>
 </div>
 <div id="editor">
   <div id="etop"><button id="eclose">✕</button><span id="ename">فلتر: طبيعي</span><span></span></div>
@@ -211,17 +313,19 @@
   <div id="ebar"><label><input type="checkbox" id="eorig" checked>ارفع الأصلي كمان</label><button id="eok">✓ ارفع</button></div>
 </div>
 <div id="rec"><div id="rwrap"><video id="rv" autoplay muted playsinline></video>
-  <div id="rguide"><div class="z t">مكان الهوك</div><div class="z b">مكان الكلام ورقم الواتساب</div><div class="l v" style="left:33.3%"></div><div class="l v" style="left:66.6%"></div><div class="l h" style="top:50%"></div><div class="box">المنتج هنا</div></div>
-  <div id="rtop"><button id="rclose" type="button" aria-label="قفل">✕</button><div id="rtime">0:00</div><button id="rflip" type="button" aria-label="اقلب الكاميرا">⟲</button></div><div id="rinfo"></div></div>
+  <div id="rguide"><div class="z t">مكان الهوك</div><div class="z b">مكان الكلام ورقم الواتساب</div><div class="l v" style="left:33.3%"></div><div class="l v" style="left:66.6%"></div><div class="l h" style="top:50%"></div><div class="box">المنتج هنا</div><div id="rcrop">المنتج هنا</div></div><img id="rghost" alt="">
+  <div id="rtop"><button id="rclose" type="button" aria-label="قفل">✕</button><div id="rtime">0:00</div><button id="rflip" type="button" aria-label="اقلب الكاميرا">⟲</button></div><div id="rinfo"></div><div id="rmodes"></div><div id="rask"></div></div>
   <div id="rbar"><div id="rq"></div><button id="rbtn" type="button" aria-label="سجّل"></button><div id="rq2" style="color:#bbb;font-size:12px;min-width:70px;text-align:center"></div></div></div>
+<div class="sheet" id="tsheet" style="z-index:80"><div><p id="tmsg" style="margin:0;font-size:15.5px;line-height:1.7"></p><button class="go" id="tok" type="button"></button><button class="go" id="tno" type="button" style="background:var(--card);margin-top:8px">إلغاء</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbx_aYiuE5gRihMnBz0t1jQZWeufsXQ8E7MVAqQdS-6SUidRFmkqumhF0G327aygeB20/exec';
 const CHUNK = 4 * 1024 * 1024; // مضاعف 256KB
-const PRODUCTS = ['مذكرات','روشتات','أختام','كروت','نتايج وتقويم','أجندات','نوت بوك','دروع','كؤوس','ميداليات','بادجات','شهادات','مجات','هدايا','لافتات','تصوير المكن','من عميل','أخرى'];
+const PRODUCTS = ['مذكرات','روشتات','أختام','كروت','نتايج وتقويم','أجندات','نوت بوك','أقلام','دروع','كؤوس','ميداليات','بادجات','شهادات','مجات','هدايا','منيوهات','لافتات','تصوير المكن','من عميل','أخرى'];
 const DTYPES = ['لوجو','غلاف مذكرة','شهادة','بادج','درع','مج','نوت بوك','كارت','بوستر','أخرى'];
-const CATS = ['كؤوس ودروع وميداليات','مذكرات وكتب','بادجات','أجندات ونوت بوك','شهادات','هدايا ومجات','لافتات','شغل الشركات'];
+const CATS = ['مذكرات وكتب','روشتات وأختام وكروت','نتايج وتقويم','أجندات ونوت بوك','كؤوس ودروع وميداليات','بادجات','شهادات','هدايا ومجات','منيوهات ومطاعم','لافتات','شغل الشركات'];
+const WHO = ['مدرسين','دكاترة','مدارس','شركات','مطاعم','أفراد'];
 
 function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
 (function(){const m=location.hash.match(/k=([A-Za-z0-9_-]+)/); if(m){store('camKey',m[1]); history.replaceState(null,'',location.pathname+location.search);}})();
@@ -235,7 +339,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 ib.onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; ib.style.display='none'; };
 
 // تبويبات
-const SUBS={'p-shoot':'صوّر وهيترفع لوحده على الدرايف بتاريخ النهارده','p-design':'تصميماتك اللي هتتعمل موك أب','p-gallery':'كل اللي اترفع','p-catalog':'اعرض شغلك على العميل'};
+const SUBS={'p-shoot':'صوّر وهيترفع لوحده على الدرايف بتاريخ النهارده','p-design':'تصميماتك اللي هتتعمل موك أب','p-gallery':'كل اللي اترفع','p-catalog':'اعرض شغلك على العميل وابعتله الرابط'};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
@@ -267,38 +371,82 @@ async function iget(id){ try{ const c=await caches.open('cam-img'); const r=awai
 async function iput(id,blob){ try{ const c=await caches.open('cam-img'); await c.put('./_img/'+id,new Response(blob)); }catch(e){} }
 function ago(t){ if(!t) return ''; const m=Math.round((Date.now()-t)/60000); return m<1?'محدّث دلوقتي':m<60?'آخر تحديث من '+m+' دقيقة':'آخر تحديث من '+Math.round(m/60)+' ساعة'; }
 
-// ===== الرفع =====
-let queue = Promise.resolve(); let n = 0;
-function add(files, dest, tag, note){
+// ===== الرفع المضمون =====
+// كل ملف بيتحفظ على الموبايل الأول (IndexedDB)، ومابيتمسحش غير لما درايف يأكّد إنه وصل كامل.
+// لو النت قطع أو التطبيق اتقفل، الرفع بيكمّل لوحده من نفس المكان.
+const DB=new Promise(res=>{ try{ const r=indexedDB.open('cam',1);
+  r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('q')) d.createObjectStore('q',{keyPath:'id'}); if(!d.objectStoreNames.contains('ba')) d.createObjectStore('ba',{keyPath:'id'}); };
+  r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } });
+async function idb(store,mode,fn){ const db=await DB; if(!db) return null;
+  return new Promise(res=>{ try{ const tx=db.transaction(store,mode); const rq=fn(tx.objectStore(store)); tx.oncomplete=()=>res(rq?rq.result:null); tx.onerror=tx.onabort=()=>res(null); }catch(e){ res(null); } }); }
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function online(){ return new Promise(r=>{ if(navigator.onLine!==false) return r(); const h=()=>{ removeEventListener('online',h); r(); }; addEventListener('online',h); }); }
+let queue = Promise.resolve(); let n = 0; const waiters={};
+function flagTag(){ const b=document.querySelector('#flag button.on'); return b?b.dataset.f:''; }
+document.querySelectorAll('#flag button').forEach(b=>b.onclick=()=>{ const on=b.classList.contains('on'); document.querySelectorAll('#flag button').forEach(x=>x.classList.remove('on')); if(!on) b.classList.add('on'); });
+function enqueue(job){
+  const el=document.createElement('div'); el.className='item';
+  el.innerHTML='<div class="nm"></div><div class="st">في الانتظار...</div><div class="bar"><i></i></div>';
+  el.querySelector('.nm').textContent=(job.dest==='designs'?'🎨 ':job.dest==='catalog'?'📒 ':'📦 ')+job.name;
+  document.getElementById('list').prepend(el);
+  queue = queue.then(()=>upload(job,el)).catch(()=>{});
+}
+function add(files, dest, tag, note, opt){
+  opt=opt||{}; const out=[];
   [...files].forEach(f => {
     n++;
-    const parts=[stamp()+'-'+n, tag, clean(note)].filter(Boolean);
-    const name=parts.join('_')+ext(f);
-    const el=document.createElement('div'); el.className='item';
-    el.innerHTML='<div class="nm"></div><div class="st">في الانتظار...</div><div class="bar"><i></i></div>';
-    el.querySelector('.nm').textContent=(dest==='designs'?'🎨 ':'📦 ')+name;
-    document.getElementById('list').prepend(el);
-    queue = queue.then(()=>upload(f,name,dest,el));
+    const parts=[stamp()+'-'+n, tag, clean(note), (dest==='raw'&&!opt.noflag)?flagTag():''].filter(Boolean);
+    const job={id:Date.now()+'-'+n, name:opt.name||parts.join('_')+ext(f), dest, cat:opt.cat||'', meta:opt.meta||null, blob:f, size:f.size, mime:f.type||'application/octet-stream', url:'', again:0};
+    idb('q','readwrite',s=>s.put(job));
+    out.push(new Promise(r=>{ waiters[job.id]=r; }));
+    enqueue(job);
   });
+  return Promise.all(out);
 }
-async function upload(f,name,dest,el){
-  const st=el.querySelector('.st'), bar=el.querySelector('.bar i');
-  if(!KEY){ st.className='st err'; st.textContent='التطبيق مش متفعّل، افتح اللينك اللي فيه المفتاح'; return; }
-  let tries=0;
-  try{
-    st.textContent='بيترفع... 0%';
-    const {url}=await api({op:'start',name,mime:f.type||'application/octet-stream',size:f.size,dest});
-    for(let s=0;s<f.size;){
-      const e=Math.min(s+CHUNK,f.size);
-      try{
-        await api({op:'chunk',url,b64:await b64(f.slice(s,e)),start:s,total:f.size});
-        s=e; tries=0;
-        const p=Math.round(s/f.size*100); bar.style.width=p+'%'; st.textContent='بيترفع... '+p+'%';
-      }catch(err){ if(++tries>4) throw err; st.textContent='النت فصل، بحاول تاني...'; await new Promise(r=>setTimeout(r,3000)); }
+async function upload(job,el){
+  const st=el.querySelector('.st'), bar=el.querySelector('.bar i'), f=job.blob, total=job.size;
+  const say=(t,err)=>{ st.className='st'+(err?' err':''); st.textContent=t; };
+  el.onclick=null;
+  if(!KEY){ say('التطبيق مش متفعّل، افتح اللينك اللي فيه المفتاح',1); return; }
+  const finish=async(id,size)=>{
+    if(size!=null && size!==total && job.again<2){ job.again++; job.url=''; idb('q','readwrite',x=>x.put(job)); say('الملف وصل ناقص، برفعه تاني'); return upload(job,el); }
+    el.classList.add('done'); bar.style.width='100%'; say(size!=null?'اترفع ✓ واتأكدت إنه وصل كامل':'اترفع ✓'); fresh[job.dest]=0;
+    idb('q','readwrite',x=>x.delete(job.id)); const w=waiters[job.id]; if(w){ delete waiters[job.id]; w(id); }
+  };
+  const where=async()=>{ const r=await api({op:'status',url:job.url,total}); if(r.done) return r; if(r.gone){ job.url=''; return {next:0}; } return {next:r.next||0}; };
+  let s=0, fails=0, resume=!!job.url;
+  for(;;){
+    try{
+      if(navigator.onLine===false){ say('مفيش نت. الملف محفوظ وهيترفع لوحده أول ما النت يرجع'); await online(); }
+      if(resume && job.url){ const r=await where(); if(r.done) return finish(r.id,null); s=r.next; }
+      resume=false;
+      if(!job.url){ const r=await api({op:'start',name:job.name,mime:job.mime,size:total,dest:job.dest,cat:job.cat,meta:job.meta}); job.url=r.url; s=0; idb('q','readwrite',x=>x.put(job)); }
+      if(!s) say('بيترفع... 0%');
+      while(s<total){
+        const e=Math.min(s+CHUNK,total);
+        const r=await api({op:'chunk',url:job.url,b64:await b64(f.slice(s,e)),start:s,total,dest:job.dest});
+        s=e; fails=0; const p=Math.round(s/total*100); bar.style.width=p+'%'; say('بيترفع... '+p+'%');
+        if(r.done) return finish(r.id,r.size);
+      }
+      const r=await where(); if(r.done) return finish(r.id,null);
+      job.url=''; s=0;
+    }catch(err){
+      const m=String(err&&err.message||err);
+      if(/unauthorized/.test(m)){ say('المفتاح غلط. افتح لينك التفعيل تاني',1); return; }
+      if(/bad op/.test(m)){ job.url=''; }
+      fails++;
+      if(fails>40){ say('ماترفعش لسه. الملف محفوظ على الموبايل، دوس هنا أحاول تاني',1); el.onclick=()=>{ queue=queue.then(()=>upload(job,el)).catch(()=>{}); }; return; }
+      const wait=Math.min(30,3*fails);
+      say('النت فصل أو السيرفر مشغول. الملف محفوظ، بحاول تاني بعد '+wait+' ث');
+      await sleep(wait*1000); await online();
+      if(/init 4|chunk 4/.test(m) && fails>=3){ job.url=''; s=0; }
+      resume=true;
     }
-    el.classList.add('done'); bar.style.width='100%'; st.textContent='اترفع ✓'; fresh[dest]=0;
-  }catch(err){ st.className='st err'; st.textContent='ماترفعش: '+(err&&err.message?err.message:err); }
+  }
 }
+// ملفات فضلت من مرة فاتت (النت قطع أو التطبيق اتقفل): نكمّل رفعها
+(async()=>{ const old=await idb('q','readonly',s=>s.getAll()); const l=(old||[]).filter(j=>j&&j.blob&&j.name);
+  l.forEach(enqueue); if(l.length) toast('بكمّل رفع '+l.length+' ملف من المرة اللي فاتت'); })();
 ['vd','gl'].forEach(id=>{const i=document.getElementById(id);i.onchange=()=>{
   const fs=[...i.files]; i.value='';
   if(id==='gl' && fs.length===1 && fs[0].type.startsWith('image/')) openEditor(fs[0]);
@@ -421,21 +569,44 @@ async function showGallery(force){
   catch(err){ if(!cached) document.getElementById('gallery').innerHTML='<div class="empty err">مفيش نت أو حصل خطأ: '+(err.message||err)+'</div>'; else toast('مفيش نت، بعرض آخر نسخة'); }
 }
 
+// ===== شيت تأكيد بسيط (الزرار فيه ضغطة حقيقية، فالمشاركة بتشتغل بعد التجهيز) =====
+function tapSheet(msg,label,fn){ const s=document.getElementById('tsheet'); document.getElementById('tmsg').textContent=msg; const ok=document.getElementById('tok'); ok.textContent=label;
+  ok.onclick=()=>{ s.classList.remove('on'); fn(); }; document.getElementById('tno').onclick=()=>s.classList.remove('on'); s.classList.add('on'); }
+
 // ===== الكتالوج =====
-let ccat='الكل', cdata=null;
+const CATURL=new URL('catalog/',location.origin+location.pathname).href;
+let ccat='الكل', cwho='', cq='', cdata=null;
+const cm=it=>it.meta||{};
+function cfilter(c){ const q=cq.trim(); return c.items.filter(it=>(!cwho||(cm(it).who||[]).includes(cwho)) && (!q||((cm(it).t||'')+' '+c.name+' '+it.name).includes(q))); }
+function chipRow(el,list,cur,set){ el.innerHTML=''; list.forEach(nm=>{ const b=document.createElement('button'); b.className='chip'+(nm===cur?' on':''); b.textContent=nm; b.onclick=()=>set(nm); el.appendChild(b); }); }
 function renderCatalog(){
-  const box=document.getElementById('catalog'), cats=document.getElementById('ccats');
+  const box=document.getElementById('catalog'), cats=document.getElementById('ccats'), whoEl=document.getElementById('cwho');
   document.getElementById('cstamp').textContent=ago(cdata&&cdata.t);
-  if(!cdata||!cdata.cats.some(c=>c.items.length)){ cats.innerHTML=''; box.innerHTML='<div class="empty">الكتالوج لسه فاضي.<br>افتح أي صورة في «المعرض» ودوس «📒 للكتالوج»،<br>أو سيبها عليّا وأنا هظبّط الصور وأحطها هنا.</div>'; return; }
+  if(!cdata||!cdata.cats.some(c=>c.items.length)){ cats.innerHTML=''; whoEl.innerHTML=''; box.innerHTML='<div class="empty">الكتالوج لسه فاضي.<br>افتح أي صورة في «المعرض» ودوس «📒 للكتالوج»،<br>أو سيبها عليّا وأنا هظبّط الصور وأحطها هنا.</div>'; return; }
+  const whos=WHO.filter(w=>cdata.cats.some(c=>c.items.some(i=>(cm(i).who||[]).includes(w))));
+  if(!whos.includes(cwho)) cwho='';
+  whoEl.style.display=whos.length?'':'none';
+  chipRow(whoEl,['لكل العملاء',...whos],cwho||'لكل العملاء',nm=>{ cwho=nm==='لكل العملاء'?'':nm; renderCatalog(); });
   const names=['الكل',...cdata.cats.filter(c=>c.items.length).map(c=>c.name)];
   if(!names.includes(ccat)) ccat='الكل';
-  cats.innerHTML=''; names.forEach(nm=>{const b=document.createElement('button');b.className='chip'+(nm===ccat?' on':'');b.textContent=nm;b.onclick=()=>{ccat=nm;renderCatalog();};cats.appendChild(b);});
-  box.innerHTML='';
+  chipRow(cats,names,ccat,nm=>{ ccat=nm; renderCatalog(); });
+  box.innerHTML=''; let shown=0;
   cdata.cats.filter(c=>c.items.length&&(ccat==='الكل'||c.name===ccat)).forEach(c=>{
-    const h=document.createElement('div'); h.className='day'; h.textContent=c.name+' ('+c.items.length+')'; box.appendChild(h);
+    const items=cfilter(c); if(!items.length) return; shown+=items.length;
+    const pubN=c.items.filter(i=>cm(i).pub).length;
+    const sec=document.createElement('div'); sec.className='sec';
+    const h=document.createElement('div'); h.className='day'; h.textContent=c.name+' ('+items.length+')'+(pubN?' · 🌐 '+pubN:''); sec.appendChild(h);
+    const act=document.createElement('span');
+    const b1=document.createElement('button'); b1.className='small'; b1.type='button'; b1.textContent='📤 ابعت القسم'; b1.onclick=()=>shareSection(c,items);
+    const b2=document.createElement('button'); b2.className='small'; b2.type='button'; b2.textContent='🔗'; b2.setAttribute('aria-label','رابط القسم'); b2.onclick=()=>shareLink(CATURL+'#c='+encodeURIComponent(c.name),'قسم '+c.name+' من كتالوج إسلام جرافيك');
+    act.append(b1,b2); sec.appendChild(act); box.appendChild(sec);
     const grid=document.createElement('div'); grid.className='grid'; box.appendChild(grid);
-    c.items.forEach((it,i)=>grid.appendChild(cell(it,()=>openViewer(c.items,i,'catalog'))));
+    items.forEach((it,i)=>{ const a=cell(it,()=>openViewer(items,i,'catalog',c.name));
+      if(cm(it).pub){ const p=document.createElement('span'); p.className='pub'; p.textContent='🌐'; a.appendChild(p); }
+      if(cm(it).t){ const t=document.createElement('span'); t.className='cap'; t.textContent=cm(it).t; a.appendChild(t); }
+      grid.appendChild(a); });
   });
+  if(!shown) box.innerHTML='<div class="empty">مفيش حاجة بالبحث ده.</div>';
 }
 async function showCatalog(force){
   cdata=await cget('catalog'); renderCatalog(); if(!cdata) document.getElementById('catalog').innerHTML='<div class="empty">بيحمّل...</div>';
@@ -443,34 +614,90 @@ async function showCatalog(force){
   if(!force && cdata && fresh.catalog && Date.now()-cdata.t<60000) return;
   try{ const {cats}=await api({op:'catalog'}); cdata={t:Date.now(),cats}; await cput('catalog',cdata); fresh.catalog=1; renderCatalog(); }
   catch(err){ if(!cdata) document.getElementById('catalog').innerHTML='<div class="empty err">مفيش نت أو حصل خطأ</div>'; else toast('مفيش نت، بعرض آخر نسخة'); }
+  showLeads();
 }
 document.getElementById('crefresh').onclick=()=>showCatalog(true);
+document.getElementById('cq').oninput=e=>{ cq=e.target.value; renderCatalog(); };
 document.getElementById('coffline').onclick=async(e)=>{
   if(!cdata) return; const all=cdata.cats.flatMap(c=>c.items).filter(i=>!i.mime.startsWith('video'));
   let k=0; e.target.disabled=true;
   for(const it of all){ k++; e.target.textContent='⬇️ '+k+'/'+all.length; if(!(await iget(it.id))){ try{ await bigBlob(it); }catch(err){} } }
   e.target.textContent='✓ الكتالوج متحمّل على الموبايل'; e.target.disabled=false;
 };
+// رابط العميل
+async function shareLink(url,title){
+  try{ if(navigator.share){ await navigator.share({title,text:title+'\nشوف الشغل واطلب اللي يعجبك:',url}); return; } }catch(e){ if(e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(url); toast('الرابط اتنسخ ✓'); }catch(e){ window.open('https://wa.me/?text='+encodeURIComponent(title+'\n'+url),'_blank'); }
+}
+document.getElementById('clshare').onclick=()=>shareLink(CATURL,'كتالوج إسلام جرافيك');
+document.getElementById('clcopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(CATURL); toast('الرابط اتنسخ ✓'); }catch(e){ toast(CATURL); } };
+document.getElementById('clopen').onclick=()=>window.open(CATURL,'_blank');
+// طلبات «عاوز زي ده» اللي جت من رابط العميل
+async function showLeads(){
+  const el=document.getElementById('cleads');
+  try{ const {stats}=await api({op:'stats'}); const d=new Date(), ym=d.getFullYear()+'-'+pad(d.getMonth()+1);
+    const rows=Object.values((stats.months||{})[ym]||{}).sort((a,b)=>b.n-a.n), tot=rows.reduce((s,x)=>s+x.n,0);
+    if(!tot){ el.style.display='none'; return; }
+    el.style.display='block'; el.textContent=''; const b=document.createElement('b'); b.textContent='💬 ضغطات «عاوز زي ده» الشهر ده: '+tot; el.appendChild(b);
+    rows.slice(0,4).forEach(r=>{ const x=document.createElement('div'); x.textContent=(r.t||r.c||'منتج')+' · '+r.n; el.appendChild(x); });
+  }catch(e){ el.style.display='none'; }
+}
+
+// ===== صورة للعميل عليها اللوجو والرقم =====
+let logoP=null; function logo(){ return logoP||(logoP=new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src='logo.png'; })); }
+async function branded(blob,k){
+  const bmp=await loadBitmap(blob), W=Math.min(1600,bmp.width), H=Math.round(bmp.height*W/bmp.width), band=Math.round(W*0.12);
+  const c=document.createElement('canvas'); c.width=W; c.height=H+band; const x=c.getContext('2d');
+  x.drawImage(bmp,0,0,W,H); x.fillStyle='#002157'; x.fillRect(0,H,W,band); x.fillStyle='#c9a24a'; x.fillRect(0,H,W,Math.max(3,Math.round(band*0.045)));
+  const lg=await logo(), ls=Math.round(band*0.7), pad2=Math.round(band*0.18);
+  if(lg){ x.save(); const lx=W-pad2-ls, ly=H+(band-ls)/2+2; x.beginPath(); const rr=ls*0.2; x.moveTo(lx+rr,ly); x.arcTo(lx+ls,ly,lx+ls,ly+ls,rr); x.arcTo(lx+ls,ly+ls,lx,ly+ls,rr); x.arcTo(lx,ly+ls,lx,ly,rr); x.arcTo(lx,ly,lx+ls,ly,rr); x.closePath(); x.clip(); x.drawImage(lg,lx,ly,ls,ls); x.restore(); }
+  x.direction='rtl'; x.textAlign='right'; x.textBaseline='middle'; const tx=W-pad2*2-ls;
+  x.fillStyle='#fff'; x.font='700 '+Math.round(band*0.3)+'px system-ui,Tahoma,sans-serif'; x.fillText('إسلام جرافيك للدعاية والإعلان',tx,H+band*0.36);
+  x.fillStyle='#e6c56a'; x.font='700 '+Math.round(band*0.27)+'px system-ui,Tahoma,sans-serif'; x.fillText('واتساب 01032224478',tx,H+band*0.72);
+  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));
+  return new File([out],'إسلام-جرافيك-'+(k||1)+'.jpg',{type:'image/jpeg'});
+}
+async function shareFiles(files,text){
+  const go=async()=>{ try{ if(navigator.canShare&&navigator.canShare({files})) await navigator.share({files,text}); else toast('الموبايل ده مش بيدعم المشاركة'); return true; }
+    catch(e){ if(e.name==='AbortError') return true; return false; } };
+  if(!(await go())) tapSheet(files.length>1?'الصور جاهزة ('+files.length+').':'الصورة جاهزة.','📤 ابعت',()=>{ go(); });
+}
+async function shareSection(c,items){
+  const imgs=items.filter(i=>!i.mime.startsWith('video')).slice(0,10); if(!imgs.length){ toast('القسم مفيهوش صور'); return; }
+  const files=[]; let k=0;
+  for(const it of imgs){ k++; toast('بجهّز الصور '+k+'/'+imgs.length); try{ files.push(await branded(await bigBlob(it),k)); }catch(e){} }
+  if(!files.length){ toast('مقدرتش أجهّز الصور'); return; }
+  const hasPub=imgs.some(i=>cm(i).pub);
+  tapSheet(files.length+' صورة من «'+c.name+'» جاهزين وعليهم اللوجو والرقم.','📤 ابعتهم',()=>shareFiles(files,c.name+' - إسلام جرافيك'+(hasPub?'\nباقي الشغل: '+CATURL+'#c='+encodeURIComponent(c.name):'')));
+}
 
 // ===== العارض =====
-let vlist=[], vi=0, vmode='gallery', vblob=null;
+let vlist=[], vi=0, vmode='gallery', vblob=null, vcatname='';
 async function bigBlob(it){
   let b=await iget(it.id); if(b) return b;
   const r=await api({op:'image',id:it.id}); b=fromB64(r.b64,r.mime); await iput(it.id,b); return b;
 }
+function capLines(m){ return [m.s&&('المقاسات: '+m.s), m.m&&('أقل كمية: '+m.m), m.p&&('يبدأ من '+m.p)].filter(Boolean).join(' · '); }
 async function showV(){
-  const it=vlist[vi]; vblob=null;
-  document.getElementById('vname').textContent=it.name.replace(/^\d{4}-\d\d-\d\d_[\d-]+_?/,'')||it.name.slice(0,16);
+  const it=vlist[vi]; vblob=null; const cat=vmode==='catalog', img=!it.mime.startsWith('video');
+  document.getElementById('vname').textContent=cat?vcatname:(it.name.replace(/^\d{4}-\d\d-\d\d_[\d-]+_?/,'')||it.name.slice(0,16));
   document.getElementById('vcount').textContent=(vi+1)+' / '+vlist.length;
   const box=document.getElementById('vimg'); box.innerHTML='';
   const im=document.createElement('img'); if(it.thumb) im.src='data:image/jpeg;base64,'+it.thumb; box.appendChild(im);
-  document.getElementById('vcat').style.display=vmode==='gallery'?'':'none';
-  document.getElementById('vopen').style.display=it.mime.startsWith('video')?'':'none';
+  const cap=document.getElementById('vcap'); cap.style.display=cat?'block':'none';
+  if(cat){ const m=cm(it); cap.textContent=''; const b=document.createElement('b'); b.textContent=(m.t||'من غير اسم')+(m.pub?'  🌐':'  🔒'); cap.appendChild(b);
+    const d=document.createElement('div'); d.textContent=[capLines(m),(m.who||[]).join('، ')].filter(Boolean).join(' · ')||(m.pub?'ظاهرة في رابط العميل':'مخفية عن رابط العميل. دوس «البيانات والعرض» علشان تظهرها'); cap.appendChild(d); }
+  document.getElementById('vcat').style.display=cat?'none':'';
+  document.getElementById('vopen').style.display=img?'none':'';
+  document.getElementById('vmeta').style.display=cat?'':'none';
+  document.getElementById('vred').style.display=cat&&img?'':'none';
+  document.getElementById('vrm').style.display=cat?'':'none';
   document.getElementById('catpick').style.display='none';
-  if(!it.mime.startsWith('video')){ try{ const b=await bigBlob(it); if(vlist[vi]===it){ vblob=b; im.src=URL.createObjectURL(b);} }catch(e){} }
+  if(img){ try{ const b=await bigBlob(it); if(vlist[vi]===it){ vblob=b; im.src=URL.createObjectURL(b);} }catch(e){} }
 }
-function openViewer(list,i,mode){ vlist=list; vi=i; vmode=mode; document.getElementById('viewer').classList.add('on'); showV(); }
-document.getElementById('vclose').onclick=()=>document.getElementById('viewer').classList.remove('on');
+function openViewer(list,i,mode,cat){ vlist=list; vi=i; vmode=mode; vcatname=cat||''; document.getElementById('viewer').classList.add('on'); showV(); }
+function closeViewer(){ document.getElementById('viewer').classList.remove('on'); }
+document.getElementById('vclose').onclick=closeViewer;
 let sx=null; const vimg=document.getElementById('vimg');
 vimg.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 vimg.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null;
@@ -480,17 +707,112 @@ document.getElementById('vshare').onclick=async()=>{
   const it=vlist[vi];
   try{
     if(it.mime.startsWith('video')){ if(it.url) window.open(it.url,'_blank'); toast('الفيديو بيتبعت من درايف'); return; }
-    const b=vblob||await bigBlob(it); const f=new File([b],'إسلام-جرافيك-'+(vi+1)+'.jpg',{type:b.type||'image/jpeg'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],text:'إسلام جرافيك للدعاية والتسويق - واتساب 01032224478'});
-    else toast('الموبايل ده مش بيدعم المشاركة');
-  }catch(e){ if(e.name!=='AbortError') toast('مقدرتش أجهّز الصورة'); }
+    const b=vblob||await bigBlob(it), m=cm(it);
+    const f=await branded(b,vi+1);
+    const text=[m.t,capLines(m),'إسلام جرافيك للدعاية والإعلان - واتساب 01032224478',(vmode==='catalog'&&m.pub)?CATURL+'#i='+it.id:''].filter(Boolean).join('\n');
+    await shareFiles([f],text);
+  }catch(e){ toast('مقدرتش أجهّز الصورة'); }
 };
 const vcats=document.getElementById('vcats');
 CATS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=async()=>{
   document.getElementById('catpick').style.display='none';
-  try{ await api({op:'tocat',id:vlist[vi].id,cat:c}); fresh.catalog=0; toast('اتحطت في الكتالوج ✓'); }catch(e){ toast('حصل خطأ، جرّب تاني'); }
+  try{ await api({op:'tocat',id:vlist[vi].id,cat:c}); fresh.catalog=0; toast('اتحطت في الكتالوج ✓ (مخفية لحد ما تعلّم 🌐)'); }catch(e){ toast('حصل خطأ، جرّب تاني'); }
 };vcats.appendChild(b);});
 document.getElementById('vcat').onclick=()=>{const p=document.getElementById('catpick');p.style.display=p.style.display==='block'?'none':'block';};
+
+// بيانات المنتج + علامة «للعرض»
+let mwho=[];
+function drawWho(){ const el=document.getElementById('mwho'); el.innerHTML=''; WHO.forEach(w=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(mwho.includes(w)?' on':''); b.textContent=w;
+  b.onclick=()=>{ mwho=mwho.includes(w)?mwho.filter(x=>x!==w):[...mwho,w]; drawWho(); }; el.appendChild(b); }); }
+document.getElementById('vmeta').onclick=()=>{ const it=vlist[vi], m=cm(it);
+  document.getElementById('mt').value=m.t||''; document.getElementById('ms').value=m.s||''; document.getElementById('mm').value=m.m||''; document.getElementById('mp').value=m.p||'';
+  mwho=[...(m.who||[])]; drawWho(); const pub=document.getElementById('mpub'); pub.checked=!!m.pub; pub.disabled=it.mime.startsWith('video');
+  document.getElementById('msheet').classList.add('on'); };
+document.getElementById('mcancel').onclick=()=>document.getElementById('msheet').classList.remove('on');
+document.getElementById('msave').onclick=async()=>{
+  const it=vlist[vi], btn=document.getElementById('msave');
+  const meta={t:document.getElementById('mt').value.trim(),s:document.getElementById('ms').value.trim(),m:document.getElementById('mm').value.trim(),p:document.getElementById('mp').value.trim(),who:mwho,pub:document.getElementById('mpub').checked?1:0};
+  btn.disabled=true; btn.textContent='بيحفظ...';
+  try{ const r=await api({op:'meta',id:it.id,meta}); it.meta=r.meta; if(cdata){ cdata.t=Date.now(); await cput('catalog',cdata); } document.getElementById('msheet').classList.remove('on'); renderCatalog(); showV(); toast(r.meta.pub?'اتحفظ ✓ وظاهرة في رابط العميل':'اتحفظ ✓'); }
+  catch(e){ toast('ماتحفظش: '+(e.message||e)); }
+  btn.disabled=false; btn.textContent='✓ احفظ';
+};
+document.getElementById('vrm').onclick=()=>{ const it=vlist[vi];
+  tapSheet('تتشال من الكتالوج؟ الأصل في «الخام» مش هيتأثر، والنسخة دي بتروح سلة المهملات في الدرايف.','🗑️ شيلها من الكتالوج',async()=>{
+    try{ await api({op:'rmcat',id:it.id}); if(cdata){ cdata.cats.forEach(c=>{ c.items=c.items.filter(x=>x.id!==it.id); }); await cput('catalog',cdata); } closeViewer(); renderCatalog(); toast('اتشالت ✓'); }
+    catch(e){ toast('ماتشالتش: '+(e.message||e)); } }); };
+
+// ===== تغطية بيانات العميل (اسم، رقم، لوجو) قبل العرض =====
+const RED={bmp:null,rects:[],it:null,cat:'',tmp:null};
+function redCover(x,r){ const w=Math.max(2,Math.round(r.w)), h=Math.max(2,Math.round(r.h)), t=document.createElement('canvas'); t.width=h>w?2:3; t.height=h>w?3:2;
+  const tx=t.getContext('2d'); tx.imageSmoothingEnabled=true; tx.drawImage(RED.bmp,r.x,r.y,w,h,0,0,t.width,t.height);
+  x.save(); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.drawImage(t,0,0,t.width,t.height,r.x,r.y,w,h); x.restore(); }
+function redDraw(){ const cv=document.getElementById('redcanvas'), x=cv.getContext('2d'); x.drawImage(RED.bmp,0,0);
+  RED.rects.forEach(r=>redCover(x,r));
+  if(RED.tmp){ redCover(x,RED.tmp); x.strokeStyle='#74BDEB'; x.lineWidth=Math.max(2,cv.width/300); x.strokeRect(RED.tmp.x,RED.tmp.y,RED.tmp.w,RED.tmp.h); } }
+document.getElementById('vred').onclick=async()=>{ const it=vlist[vi];
+  try{ const b=vblob||await bigBlob(it); RED.bmp=await loadBitmap(b); RED.rects=[]; RED.tmp=null; RED.it=it; RED.cat=vcatname;
+    const cv=document.getElementById('redcanvas'); cv.width=RED.bmp.width; cv.height=RED.bmp.height; redDraw(); document.getElementById('red').classList.add('on'); }
+  catch(e){ toast('مقدرتش أفتح الصورة'); } };
+(function(){ const cv=document.getElementById('redcanvas'); let p0=null;
+  const pt=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height}; };
+  const box=(a,b)=>{ const x=Math.max(0,Math.min(a.x,b.x)), y=Math.max(0,Math.min(a.y,b.y)); return {x,y,w:Math.min(cv.width,Math.max(a.x,b.x))-x,h:Math.min(cv.height,Math.max(a.y,b.y))-y}; };
+  cv.addEventListener('pointerdown',e=>{ p0=pt(e); try{ cv.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); });
+  cv.addEventListener('pointermove',e=>{ if(!p0) return; RED.tmp=box(p0,pt(e)); redDraw(); });
+  const up=e=>{ if(!p0) return; const r=box(p0,pt(e)); p0=null; RED.tmp=null; if(r.w>cv.width*0.015&&r.h>cv.height*0.008) RED.rects.push(r); redDraw(); };
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',()=>{ p0=null; RED.tmp=null; redDraw(); });
+})();
+document.getElementById('redundo').onclick=()=>{ RED.rects.pop(); redDraw(); };
+document.getElementById('redx').onclick=()=>document.getElementById('red').classList.remove('on');
+document.getElementById('redok').onclick=async()=>{
+  if(!RED.rects.length){ toast('اسحب على الحتة اللي عاوز تغطّيها الأول'); return; }
+  const btn=document.getElementById('redok'), it=RED.it; btn.disabled=true; btn.textContent='بيحفظ...';
+  try{
+    RED.tmp=null; redDraw();
+    const blob=await new Promise(r=>document.getElementById('redcanvas').toBlob(r,'image/jpeg',0.92));
+    const name=it.name.replace(/\.[^.]+$/,'').replace(/_مغطّى$/,'')+'_مغطّى.jpg';
+    document.getElementById('red').classList.remove('on'); closeViewer(); toast('بترفع النسخة المغطّاة...');
+    const ids=await add([new File([blob],name,{type:'image/jpeg'})],'catalog','','',{name,cat:RED.cat,meta:cm(it),noflag:true});
+    if(ids&&ids[0]){ try{ await api({op:'rmcat',id:it.id}); }catch(e){ toast('النسخة الجديدة اترفعت، بس القديمة لسه موجودة. شيلها بإيدك'); } }
+    fresh.catalog=0; await showCatalog(true); toast('النسخة المغطّاة بقت مكان القديمة ✓');
+  }catch(e){ toast('ماتحفظتش: '+(e.message||e)); }
+  btn.disabled=false; btn.textContent='✓ احفظ النسخة المغطّاة';
+};
+
+// ===== وضع العرض على العميل: شاشة كاملة وتقليب بس =====
+const SH={i:0,cat:'الكل',list:[],lock:null};
+function shAll(){ return (cdata?cdata.cats:[]).flatMap(c=>c.items.filter(i=>cm(i).pub&&!i.mime.startsWith('video')).map(i=>({it:i,cat:c.name}))); }
+async function shDraw(){
+  const all=shAll(), names=['الكل',...new Set(all.map(x=>x.cat))]; if(!names.includes(SH.cat)) SH.cat='الكل';
+  SH.list=all.filter(x=>SH.cat==='الكل'||x.cat===SH.cat); if(SH.i>=SH.list.length) SH.i=0;
+  chipRow(document.getElementById('shcats'),names,SH.cat,nm=>{ SH.cat=nm; SH.i=0; shDraw(); });
+  const cur=SH.list[SH.i], box=document.getElementById('shimg'), cap=document.getElementById('shcap'); box.innerHTML=''; cap.innerHTML=''; if(!cur) return;
+  const im=document.createElement('img'); im.alt=''; if(cur.it.thumb) im.src='data:image/jpeg;base64,'+cur.it.thumb; box.appendChild(im);
+  const nv=(cls,t,d)=>{ const b=document.createElement('button'); b.type='button'; b.className='nv'; b.style[cls]='0'; b.textContent=t; b.setAttribute('aria-label',d>0?'التالي':'السابق'); b.onclick=()=>shGo(d); box.appendChild(b); };
+  if(SH.list.length>1){ nv('right','›',-1); nv('left','‹',1); }
+  const m=cm(cur.it); const b=document.createElement('b'); b.textContent=m.t||cur.cat; cap.appendChild(b);
+  const l=[m.s&&('المقاسات: '+m.s), m.m&&('أقل كمية: '+m.m)].filter(Boolean).join(' · '); if(l){ const s=document.createElement('span'); s.textContent=l; cap.appendChild(s); }
+  if(m.p){ const s=document.createElement('span'); const i=document.createElement('i'); i.textContent='السعر يبدأ من '+m.p; s.appendChild(i); cap.appendChild(s); }
+  const s2=document.createElement('span'); s2.style.fontSize='12px'; s2.style.color='#8fa0bb'; s2.textContent=(SH.i+1)+' / '+SH.list.length; cap.appendChild(s2);
+  try{ const bl=await bigBlob(cur.it); if(SH.list[SH.i]===cur) im.src=URL.createObjectURL(bl); }catch(e){}
+}
+function shGo(d){ if(!SH.list.length) return; SH.i=(SH.i+d+SH.list.length)%SH.list.length; shDraw(); }
+document.getElementById('cshow').onclick=async()=>{
+  if(!shAll().length){ toast('علّم الأول على الصور اللي تنفع للعرض: افتح الصورة ← «البيانات والعرض» ← 🌐'); return; }
+  SH.i=0; SH.cat=ccat; document.getElementById('show').classList.add('on'); shDraw();
+  try{ history.pushState({show:1},''); }catch(e){}
+  try{ await document.documentElement.requestFullscreen(); }catch(e){}
+  try{ SH.lock=await navigator.wakeLock.request('screen'); }catch(e){}
+};
+function shClose(){ document.getElementById('show').classList.remove('on'); try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} try{ SH.lock&&SH.lock.release(); }catch(e){} SH.lock=null; }
+addEventListener('popstate',()=>{ if(document.getElementById('show').classList.contains('on')){ try{ history.pushState({show:1},''); }catch(e){} toast('للخروج: دوس مطوّل على الزرار اللي فوق'); } });
+(function(){ const b=document.getElementById('shx'); let t=null;
+  b.addEventListener('pointerdown',()=>{ b.textContent='استمر...'; t=setTimeout(()=>{ t=null; b.textContent='دوس مطوّل للخروج'; shClose(); },900); });
+  const stop=()=>{ if(t){ clearTimeout(t); t=null; } b.textContent='دوس مطوّل للخروج'; };
+  b.addEventListener('pointerup',stop); b.addEventListener('pointerleave',stop); b.addEventListener('pointercancel',stop); b.addEventListener('contextmenu',e=>e.preventDefault());
+  let x0=null; const im=document.getElementById('shimg'); im.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  im.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) shGo(dx<0?-1:1); });
+})();
 
 // ===== ملفات جاية من المشاركة =====
 (async function(){
@@ -508,48 +830,134 @@ document.getElementById('vcat').onclick=()=>{const p=document.getElementById('ca
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ box.style.display='none'; add(files,b.dataset.d,'من واتساب',''); });
 })();
 
-// ===== تسجيل فيديو HD طولي بإطار إرشادي =====
+// ===== كاميرا التطبيق: فيديو HD طولي + صورة HD بإطار + قبل وبعد =====
 // كاميرا النظام من جوه المتصفح بتسجّل 480p. هنا بنسجّل 1080×1920 ببت ريت عالي.
-const REC={stream:null,mr:null,chunks:[],t0:0,tick:null,facing:'environment',max:20,shot:null};
+const REC={stream:null,mr:null,chunks:[],t0:0,tick:null,facing:'environment',max:20,shot:null,mode:'video',ratio:'4:5',ba:null,lock:false,box:null,ghost:'',cancel:false};
+const RATIOS={'4:5':[4,5,'بوست وكاروسيل'],'1:1':[1,1,'مربع'],'9:16':[9,16,'ستوري وريلز']};
 const $r=id=>document.getElementById(id);
 function recMime(){const c=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return c.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||''}
 async function recStart(){
   if(REC.stream) REC.stream.getTracks().forEach(t=>t.stop());
-  REC.stream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:REC.facing},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
-  $r('rv').srcObject=REC.stream; const st=REC.stream.getVideoTracks()[0].getSettings();
-  const w=Math.min(st.width||0,st.height||0),h=Math.max(st.width||0,st.height||0); $r('rq').textContent=w?w+'×'+h:''; $r('rq2').textContent='لحد '+REC.max+' ث';
+  const photo=REC.mode==='photo';
+  const video={facingMode:{ideal:REC.facing},width:{ideal:photo?3840:1920},height:{ideal:photo?2160:1080},frameRate:{ideal:30}};
+  try{ REC.stream=await navigator.mediaDevices.getUserMedia({audio:!photo,video}); }
+  catch(e){ if(photo) throw e; REC.stream=await navigator.mediaDevices.getUserMedia({audio:false,video}); toast('المايك مش متاح، الفيديو هيتسجّل من غير صوت'); }
+  const v=$r('rv'); v.srcObject=REC.stream;
+  await new Promise(r=>{ if(v.videoWidth) return r(); v.onloadedmetadata=()=>r(); setTimeout(r,2500); });
+  const st=REC.stream.getVideoTracks()[0].getSettings();
+  const w=Math.min(st.width||0,st.height||0),h=Math.max(st.width||0,st.height||0); $r('rq').textContent=w?w+'×'+h:'';
+  recLayout();
 }
-async function recOpen(shot){
-  if(!navigator.mediaDevices||!window.MediaRecorder||!recMime()){ toast('الموبايل ده مش بيدعم فيديو HD من التطبيق. استخدم كاميرا الموبايل العادية'); return; }
-  REC.shot=shot||null; REC.max=shot&&shot.secs?Math.max(5,shot.secs+4):20;
-  $r('rinfo').textContent=shot?shot.what+' · '+(shot.how||''):'امسك الموبايل طولي';
-  try{ await recStart(); $r('rec').classList.add('on'); $r('rtime').textContent='0:00'; }
-  catch(e){ toast('مقدرتش أفتح الكاميرا. وافق على الإذن أو استخدم كاميرا الموبايل العادية'); }
+function recLayout(){
+  const photo=REC.mode==='photo', wrap=$r('rwrap');
+  $r('rguide').classList.toggle('photo',photo); $r('rbtn').classList.toggle('photo',photo);
+  $r('rtime').style.visibility=photo?'hidden':'visible';
+  $r('rq2').textContent=photo?RATIOS[REC.ratio][2]:'لحد '+REC.max+' ث';
+  if(photo){ const a=RATIOS[REC.ratio][0], b=RATIOS[REC.ratio][1], W=wrap.clientWidth, H=wrap.clientHeight; let w=W*0.92, h=w*b/a; if(h>H*0.84){ h=H*0.84; w=h*a/b; }
+    const c=$r('rcrop'); c.style.width=w+'px'; c.style.height=h+'px'; c.style.left=(W-w)/2+'px'; c.style.top=(H-h)/2+'px'; REC.box={x:(W-w)/2,y:(H-h)/2,w,h}; }
+  const m=$r('rmodes'); m.innerHTML='';
+  const mk=(t,on,fn)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(on) b.className='on'; b.onclick=fn; m.appendChild(b); };
+  const busy=()=>REC.mr&&REC.mr.state==='recording';
+  const sw=mode=>async()=>{ if(busy()||REC.mode===mode) return; if(mode==='video'&&!recMime()){ toast('الموبايل ده مش بيدعم فيديو HD من التطبيق'); return; } REC.mode=mode; try{ await recStart(); }catch(e){ toast('مقدرتش أفتح الكاميرا'); } };
+  if(!REC.lock){ mk('📷 صورة',photo,sw('photo')); mk('🎥 فيديو',!photo,sw('video')); }
+  if(photo) Object.keys(RATIOS).forEach(k=>mk(k,k===REC.ratio,()=>{ REC.ratio=k; store('camRatio',k); recLayout(); }));
 }
-function recClose(){ if(REC.mr&&REC.mr.state!=='inactive'){REC.cancel=true;REC.mr.stop();} if(REC.stream)REC.stream.getTracks().forEach(t=>t.stop()); REC.stream=null; clearInterval(REC.tick); $r('rec').classList.remove('on'); $r('rbtn').classList.remove('on'); $r('rtime').classList.remove('on'); }
-function recToggle(){
+async function recOpen(o){
+  o=o||{};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ toast('الموبايل ده مش بيدعم الكاميرا من التطبيق. استخدم كاميرا الموبايل العادية'); return; }
+  let mode=o.mode||'video'; if(mode==='video'&&(!window.MediaRecorder||!recMime())){ toast('الموبايل ده مش بيدعم فيديو HD من التطبيق. استخدم كاميرا الموبايل العادية'); return; }
+  const shot=o.shot||null, ba=o.ba||null;
+  REC.shot=shot; REC.ba=ba; REC.lock=!!(ba&&ba.step==='بعد'); REC.mode=mode; REC.ghost='';
+  REC.ratio=(ba&&ba.ratio)||store('camRatio')||'4:5'; if(!RATIOS[REC.ratio]) REC.ratio='4:5';
+  REC.max=shot&&shot.secs?Math.max(5,shot.secs+4):20;
+  recInfo();
+  const g=$r('rghost'); if(ba&&ba.ghost){ g.src=ba.ghost; g.style.display='block'; } else g.style.display='none';
+  $r('rask').style.display='none'; $r('rec').classList.add('on'); $r('rtime').textContent='0:00';
+  try{ await recStart(); }
+  catch(e){ recClose(); toast('مقدرتش أفتح الكاميرا. وافق على الإذن أو استخدم كاميرا الموبايل العادية'); }
+}
+function recInfo(){
+  const s=REC.shot, ba=REC.ba; let t='امسك الموبايل طولي';
+  if(s) t=[s.what+(s.how?' · '+s.how:''), s.tip?'💡 '+s.tip:''].filter(Boolean).join('\n');
+  else if(ba) t=ba.step==='قبل'?'لقطة «قبل»: صوّر الحاجة سادة وثبّت الزاوية':'لقطة «بعد»: طابق المنتج على الصورة الشفافة وصوّر';
+  $r('rinfo').textContent=t;
+}
+function recClose(){ if(REC.mr&&REC.mr.state!=='inactive'){REC.cancel=true;REC.mr.stop();} if(REC.stream)REC.stream.getTracks().forEach(t=>t.stop()); REC.stream=null; clearInterval(REC.tick); $r('rec').classList.remove('on'); $r('rbtn').classList.remove('on'); $r('rtime').classList.remove('on'); $r('rghost').style.display='none'; }
+function ghostFrame(){ try{ const v=$r('rv'); if(!v.videoWidth) return ''; const s=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight)); const c=document.createElement('canvas'); c.width=Math.round(v.videoWidth*s); c.height=Math.round(v.videoHeight*s); c.getContext('2d').drawImage(v,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.7); }catch(e){ return ''; } }
+// الصورة: بناخد الفريم من الكاميرا ونقصّه على مقاس الإطار اللي باين على الشاشة بالظبط
+async function recSnap(){
+  const v=$r('rv'), wrap=$r('rwrap'), vw=v.videoWidth, vh=v.videoHeight, b=REC.box; if(!vw||!b) return null;
+  const W=wrap.clientWidth, H=wrap.clientHeight, sc=Math.max(W/vw,H/vh), ox=(vw*sc-W)/2, oy=(vh*sc-H)/2;
+  let x=Math.max(0,(b.x+ox)/sc), y=Math.max(0,(b.y+oy)/sc), w=Math.min(b.w/sc,vw-x), h=Math.min(b.h/sc,vh-y);
+  const c=document.createElement('canvas'); c.width=Math.round(w); c.height=Math.round(h); c.getContext('2d').drawImage(v,x,y,w,h,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.93));
+  return blob?new File([blob],'photo.jpg',{type:'image/jpeg'}):null;
+}
+function recGot(f,ghost){
+  const sh=REC.shot, ba=REC.ba, noteV=document.getElementById('note').value;
+  if(ba){
+    const p=product()||ba.product||'';
+    add([f],'raw',p,['قبل-وبعد-'+ba.id, ba.step, ba.note||noteV].filter(Boolean).join(' '));
+    if(ba.step==='قبل'){
+      const rec={id:ba.id,t:Date.now(),product:p,note:noteV,ghost,mode:REC.mode,ratio:REC.ratio};
+      idb('ba','readwrite',s=>s.put(rec)).then(drawBA); recAsk(rec);
+    } else { idb('ba','readwrite',s=>s.delete(ba.id)).then(drawBA); recClose(); toast('«قبل» و«بعد» اتسجّلوا وبيترفعوا ✓'); }
+    return;
+  }
+  if(REC.mode==='photo' && !sh){ recClose(); openEditor(f); return; }
+  const note=[sh?'طلب-'+sh.id:'',noteV].filter(Boolean).join(' ');
+  add([f],'raw',product()||(sh&&sh.product)||'',note); if(sh) shotDone(sh.id); recClose(); toast('اتسجّل وبيترفع');
+}
+function recAsk(rec){
+  const a=$r('rask'); a.innerHTML=''; a.style.display='flex';
+  const t=document.createElement('div'); t.style.fontSize='17px'; t.style.fontWeight='700'; t.textContent='لقطة «قبل» اتحفظت ✓';
+  const now=document.createElement('button'); now.type='button'; now.style.background='#fff'; now.textContent='صوّر «بعد» دلوقتي';
+  now.onclick=()=>{ a.style.display='none'; REC.ba=Object.assign({},rec,{step:'بعد'}); REC.lock=true; const g=$r('rghost'); if(rec.ghost){ g.src=rec.ghost; g.style.display='block'; } recInfo(); recLayout(); };
+  const later=document.createElement('button'); later.type='button'; later.style.background='#2a2a2a'; later.style.color='#fff'; later.textContent='بعدين، لما الشغل يخلص';
+  later.onclick=()=>{ recClose(); a.style.display='none'; toast('هتلاقيها تحت في «مستني لقطة بعد»'); };
+  a.append(t,now,later);
+}
+async function recToggle(){
+  if(!REC.stream) return;
+  if(REC.mode==='photo'){ const g=ghostFrame(), f=await recSnap(); if(!f){ toast('الكاميرا لسه بتفتح، جرّب تاني'); return; } recGot(f,g); return; }
   if(REC.mr&&REC.mr.state==='recording'){ REC.mr.stop(); return; }
-  const mime=recMime(); REC.chunks=[]; REC.cancel=false;
+  const mime=recMime(); REC.chunks=[]; REC.cancel=false; REC.ghost=ghostFrame();
   REC.mr=new MediaRecorder(REC.stream,{mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:128000});
   REC.mr.ondataavailable=e=>{ if(e.data&&e.data.size) REC.chunks.push(e.data); };
   REC.mr.onstop=()=>{ clearInterval(REC.tick); $r('rbtn').classList.remove('on'); $r('rtime').classList.remove('on');
     if(REC.cancel||!REC.chunks.length) return;
     const type=mime.split(';')[0], f=new File([new Blob(REC.chunks,{type})],'rec.'+(type.includes('mp4')?'mp4':'webm'),{type});
-    const sh=REC.shot, note=[sh?'طلب-'+sh.id:'',document.getElementById('note').value].filter(Boolean).join(' ');
-    add([f],'raw',product()||(sh&&sh.product)||'',note); if(sh) shotDone(sh.id); recClose(); toast('اتسجّل وبيترفع'); };
+    recGot(f,REC.ghost); };
   REC.mr.start(1000); REC.t0=Date.now(); $r('rbtn').classList.add('on'); $r('rtime').classList.add('on');
   REC.tick=setInterval(()=>{ const s=Math.floor((Date.now()-REC.t0)/1000); $r('rtime').textContent='0:'+pad(s); if(s>=REC.max&&REC.mr.state==='recording') REC.mr.stop(); },250);
 }
-$r('recopen').onclick=()=>recOpen(null); $r('rclose').onclick=recClose; $r('rbtn').onclick=recToggle;
+$r('recopen').onclick=()=>recOpen({mode:'video'}); $r('photoopen').onclick=()=>recOpen({mode:'photo'});
+$r('baopen').onclick=()=>recOpen({mode:'photo',ba:{id:Date.now().toString(36),step:'قبل'}});
+$r('rclose').onclick=recClose; $r('rbtn').onclick=recToggle;
 $r('rflip').onclick=async()=>{ if(REC.mr&&REC.mr.state==='recording') return; REC.facing=REC.facing==='environment'?'user':'environment'; try{await recStart()}catch(e){} };
+addEventListener('resize',()=>{ if($r('rec').classList.contains('on')) recLayout(); });
+// لقطات «قبل» اللي مستنية «بعد» (محفوظة على الموبايل لحد ما الشغل يخلص)
+async function drawBA(){
+  const l=((await idb('ba','readonly',s=>s.getAll()))||[]).sort((a,b)=>b.t-a.t), box=$r('babox'), el=$r('balist');
+  box.style.display=l.length?'block':'none'; el.innerHTML='';
+  l.forEach(r=>{ const b=document.createElement('div'); b.className='bacard';
+    const im=document.createElement('img'); im.alt=''; if(r.ghost) im.src=r.ghost;
+    const d=document.createElement('div'); const t=document.createElement('b'); t.textContent=r.product||r.note||'لقطة قبل'; const sp=document.createElement('span'); sp.textContent=new Date(r.t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+(r.product&&r.note?' · '+r.note:''); d.append(t,sp);
+    const go=document.createElement('em'); go.textContent='صوّر «بعد»';
+    const x=document.createElement('button'); x.type='button'; x.className='x'; x.textContent='✕'; x.setAttribute('aria-label','امسح');
+    x.onclick=e=>{ e.stopPropagation(); tapSheet('تتمسح لقطة «قبل» دي من القايمة؟ (الصورة نفسها اترفعت على الدرايف ومش هتتمسح)','امسحها من القايمة',()=>{ idb('ba','readwrite',s=>s.delete(r.id)).then(drawBA); }); };
+    b.append(im,d,go,x); b.onclick=()=>{ if(r.product) product.set(r.product); recOpen({mode:r.mode||'photo',ba:Object.assign({},r,{step:'بعد'})}); };
+    el.appendChild(b); });
+}
+drawBA();
 
 // ===== مطلوب تصويره: بييجي من خطة المحتوى في داشبورد السوشيال =====
 let SHOTS=[]; function doneSet(){ try{return JSON.parse(store('shotsDone')||'[]')}catch(e){return []} }
 function shotDone(id){ const d=doneSet(); if(!d.includes(id)){d.push(id);store('shotsDone',JSON.stringify(d));} drawShots(); }
 function drawShots(){ const d=doneSet(), box=$r('shotsbox'), el=$r('shots'); if(!SHOTS.length){box.style.display='none';return} box.style.display='block'; el.innerHTML='';
   SHOTS.forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.className='shot'+(d.includes(s.id)?' done':'');
-    b.innerHTML='<i>'+(d.includes(s.id)?'✅':'🎬')+'</i><div><b></b><span></span></div><em></em>'; b.querySelector('b').textContent=s.what; b.querySelector('span').textContent=s.how||''; b.querySelector('em').textContent=(s.secs||6)+' ث';
-    b.onclick=()=>{ product.set(s.product||''); recOpen(s); }; el.appendChild(b); }); }
+    b.innerHTML='<i>'+(d.includes(s.id)?'✅':'🎬')+'</i><div><b></b><span></span></div><em></em>'; b.querySelector('b').textContent=s.what; b.querySelector('span').textContent=[s.how,s.tip?'💡 '+s.tip:''].filter(Boolean).join(' · '); b.querySelector('em').textContent=(s.secs||6)+' ث';
+    b.onclick=()=>{ product.set(s.product||''); recOpen({mode:'video',shot:s}); }; el.appendChild(b); }); }
 (async()=>{ const c=await cget('shots'); if(c){SHOTS=c;drawShots();}
   try{ const r=await fetch('../islam-social/data.json?t='+Date.now(),{cache:'no-store'}); const j=await r.json(); SHOTS=Array.isArray(j.shots)?j.shots:[]; cput('shots',SHOTS); drawShots(); }catch(e){} })();
 </script>

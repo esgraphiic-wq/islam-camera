@@ -1,10 +1,10 @@
 // كاميرا المحل: يستقبل الملفات اللي بتتشارك من واتساب أو الاستوديو، ويخلي التطبيق يفتح من غير نت
-var CACHE = "cam-v5";
+var CACHE = "cam-v6";
 var SHARED = "cam-shared";
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return c.addAll(["./", "manifest.json", "icon-192.png", "icon-512.png"]);
+    return c.addAll(["./", "manifest.json", "icon-192.png", "icon-512.png", "logo.png"]);
   }));
   self.skipWaiting();
 });
